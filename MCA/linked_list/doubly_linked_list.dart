@@ -106,33 +106,93 @@ class DoublyLinkedList {
     tail!.next = null;
   }
 
+  // Add a method to insert a node after a given value.
+
+  void insertAtTarget(int data, int target) {
+    Node? current = head;
+
+    while (current != null && current.data != target) {
+      current = current.next;
+    }
+
+    if (current == null) {
+      print('target not found');
+      return;
+    }
+
+    Node newNode = Node(data);
+
+    newNode.next = current.next;
+    newNode.prev = current;
+    if (current.next != null) {
+      current.next!.prev = newNode;
+    }
+    current.next = newNode;
+  }
+
+//   Add a method to delete a node containing a given value, including first and last node cases.
+
+  void deleteAfterTarget(int target) {
+    Node? current = head;
+
+    while (current != null && current.data != target) {
+      current = current.next;
+    }
+
+    if (current == null) {
+      print('target not found');
+      return;
+    }
+
+    current.next = current.next!.next;
+    current.next!.prev = current;
+  }
+
+  void countMethod(){
+    int count = 0;
+
+    Node? current = head;
+
+    while(current != null){
+        count+=1;
+        current = current.next;
+    }
+
+    print('counte of nodes is $count');
+  }
 }
 
-void main(){
+void main() {
+  DoublyLinkedList list = DoublyLinkedList();
 
-    DoublyLinkedList list = DoublyLinkedList();
+  list.insertAtEnd(10);
+  list.insertAtEnd(30);
+  list.insertAtEnd(40);
 
-    list.insertAtEnd(10);
-    list.insertAtEnd(30);
-    list.insertAtEnd(40);
+  list.insertAtBeginning(5);
+  list.insertAtTarget(15, 10);
 
-    list.insertAtBeginning(5);
+  print("Forward:");
+  list.displayForward();
 
-    print("Forward:");
-    list.displayForward();
+  list.countMethod();
 
-    print("Backword:");
-    list.displayBackword();
+  print("Backword:");
+  list.displayBackword();
 
-    print("Search 20: ${list.search(20)}");
+  print("Search 20: ${list.search(20)}");
 
-    list.deleteFirst();
+  list.deleteFirst();
 
-    print("After deleting first");
-    list.displayForward();
+  print("After deleting first"); 
+  list.displayForward();
 
-    list.deleteLast();
+  list.deleteLast();
 
-    print("After deleting last");
-    list.displayForward();
+  print("After deleting last");
+  list.displayForward();
+
+  print("After deleting target");
+  list.deleteAfterTarget(10);
+  list.displayForward();
 }
