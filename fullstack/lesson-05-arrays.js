@@ -204,6 +204,6 @@ const products = [
     { name: "Tablet", price: 15000 },
     { name: "Monitor", price: 12000 }]
 
-    const result = products.filter(product => product.price >= 15000).map(product => product.name);
+const result = products.filter(product => product.price >= 15000).map(product => product.name);
 
-    console.log(result);
+console.log(result);
