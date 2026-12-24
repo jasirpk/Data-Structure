@@ -150,33 +150,17 @@ void main() {
   }
 
   int? smallestvalue = tree.findsmallestvalue(tree.root);
-  if (smallestvalue != null) {
     print('smallest value is $smallestvalue');
-  } else {
-    print('value not found');
-  }
 
   int? largestvalue = tree.findlargestvalue(tree.root);
-  if (largestvalue != null) {
     print('largest value is $largestvalue');
-  } else {
-    print('value not found');
-  }
 
   int? secondlargestvalue = tree.findSeconLargestValue(tree.root);
-  if (secondlargestvalue != null) {
     print('second largest value is $secondlargestvalue');
-  } else {
-    print('value not found');
-  }
 
   int target = 80;
   int clossestvalue = tree.findClossestvalue(tree.root, target);
-  if (clossestvalue != null) {
     print('clossestvalue is $clossestvalue');
-  } else {
-    print('not found');
-  }
   bool isBSt = tree.isBST();
   print('Is the binary tree a isBST $isBSt');
 }
